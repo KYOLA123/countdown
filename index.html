@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>FoodieSpin - Deciding Made Delicious</title>
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="mesh-gradient-bg text-on-surface font-body-md overflow-x-hidden min-h-screen">
+
+    <header id="app-header" class="w-full top-0 sticky z-50">
+        <div class="liquid-glass mx-4 mt-4 rounded-full px-margin-desktop py-base max-w-[1200px] md:mx-auto w-[calc(100%-2rem)] flex justify-between items-center border-none shadow-lg">
+            <div class="font-headline-lg text-headline-lg font-black text-primary cursor-pointer drop-shadow-sm" onclick="location.reload()">FoodieSpin</div>
+            <nav class="hidden md:flex items-center gap-md">
+                <a class="text-primary font-bold border-b-2 border-primary/50 font-body-md text-body-md transition-colors" href="#">Explore</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">History</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">My Lists</a>
+            </nav>
+            <button class="liquid-glass-button px-md py-xs rounded-full font-label-md text-label-md transition-transform active:scale-95 duration-200">Sign In</button>
+        </div>
+    </header>
+
+    <main class="relative">
+        <section class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop py-xl flex flex-col items-center text-center">
+            <div id="hero-text-block" class="max-w-3xl mb-lg transition-all duration-700">
+                <h1 class="font-headline-xl text-headline-xl text-on-surface mb-md md:leading-[1.1]">
+                    Deciding what to eat <span class="text-primary-container drop-shadow-sm">shouldn't be hard.</span>
+                </h1>
+                <p class="font-body-lg text-body-lg text-on-surface-variant/80">
+                    Enter your cravings and let us spin the wheel. We'll even tell you how to make it!
+                </p>
+            </div>
+
+            <div class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-lg items-center" id="main-interface">
+                <div id="input-controls-column" class="flex flex-col gap-md text-left order-2 lg:order-1 transition-all duration-700">
+                    <div class="liquid-glass p-md rounded-2xl">
+                        <label class="font-label-md text-label-md text-on-surface-variant mb-xs block px-2">What are you craving?</label>
+                        <div class="flex gap-sm">
+                            <input class="flex-grow bg-white/40 backdrop-blur-md border border-white/60 rounded-xl p-sm focus:ring-2 focus:ring-primary-container/30 outline-none font-body-md transition-all" id="food-input" placeholder="e.g. Sushi, Tacos, Pizza..." type="text"/>
+                            <button class="liquid-glass-button p-sm rounded-xl aspect-square flex items-center justify-center brand-glow" onclick="addFood()">
+                                <span class="material-symbols-outlined text-primary-container">add</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-sm min-h-[100px] p-md liquid-glass rounded-2xl border-dashed border-white/40" id="chips-container">
+                        </div>
+                    <button class="w-full liquid-glass-button py-lg rounded-2xl font-headline-md text-headline-md brand-glow flex items-center justify-center gap-md group" id="spin-button" onclick="spinWheel()">
+                        <span class="material-symbols-outlined text-primary-container group-hover:rotate-180 transition-transform duration-500">casino</span>
+                        <span class="text-on-surface">Spin the Roulette</span>
+                    </button>
+                </div>
+
+                <div class="relative flex flex-col items-center justify-center order-1 lg:order-2">
+                    <div class="roulette-container relative w-72 h-72 md:w-96 md:h-96">
+                        
+                        <div id="wheel-energy" class="absolute inset-0 rounded-full bg-gradient-to-tr from-amber-500 via-purple-600 to-indigo-500 opacity-0 blur-2xl transition-opacity duration-1000 scale-105 pointer-events-none"></div>
+                        
+                        <div id="wheel-flash" class="absolute inset-0 rounded-full bg-white opacity-0 z-30 pointer-events-none mix-blend-overlay transition-opacity duration-150"></div>
+
+                        <div class="w-full h-full rounded-full border-[12px] border-white/60 shadow-2xl relative overflow-hidden liquid-glass z-10" id="wheel">
+                            </div>
+                        <div class="absolute -top-6 left-1/2 -translate-x-1/2 z-30">
+                            <span class="material-symbols-outlined text-[64px] text-primary-container drop-shadow-lg" style="font-variation-settings: 'FILL' 1;">arrow_drop_down</span>
+                        </div>
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-white/80 backdrop-blur-xl border-4 border-white rounded-full z-20 shadow-lg"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="popup-container" class="fixed bottom-6 left-6 z-50 flex flex-col gap-sm pointer-events-none"></div>
+
+    <div id="cinematic-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden overflow-hidden">
+        
+        <div id="flying-star" class="genshin-meteor"></div>
+        
+        <div id="impact-flash" class="genshin-impact-flash"></div>
+
+        <div id="glow-burst" class="absolute w-[600px] h-[600px] card-glow-burst pointer-events-none hidden"></div>
+
+        <div id="modal-card" class="relative w-full max-w-md mx-4 text-center text-white z-10 px-md py-lg hidden animate-fade-in">
+            
+            <button onclick="closeCinematicModal()" class="absolute -top-2 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center border border-white/10 shadow-md transition-all active:scale-90 z-30">
+                <span class="material-symbols-outlined text-base">close</span>
+            </button>
+
+            <div class="relative mx-auto w-32 h-32 flex items-center justify-center mb-md">
+                <div class="absolute w-24 h-24 border border-amber-400/20 rounded-full animate-spin" style="animation-duration: 25s;"></div>
+                <div class="relative bg-gradient-to-b from-amber-400 to-amber-600 w-20 h-20 rounded-2xl flex items-center justify-center border-2 border-amber-200 shadow-2xl transform rotate-45">
+                    <span class="material-symbols-outlined text-white text-5xl transform -rotate-45" id="dish-icon" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+                </div>
+            </div>
+
+            <div id="prompt-screen" class="space-y-md">
+                <div>
+                    <h3 class="text-xs tracking-[0.4em] text-amber-400 font-black uppercase">Unlocked Item</h3>
+                    <h2 class="text-3xl font-extrabold tracking-wide text-white mt-1" id="chosen-food-title">Sushi</h2>
+                </div>
+                
+                <p class="text-sm text-gray-300 max-w-xs mx-auto leading-relaxed">
+                    Do you want to see the recipe card details for this item?
+                </p>
+
+                <div class="flex flex-col gap-sm pt-sm max-w-xs mx-auto">
+                    <button onclick="revealRecipeSteps()" class="w-full py-3 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 text-neutral-900 font-extrabold rounded-full tracking-wider shadow-lg shadow-amber-500/20 transition-all active:scale-95 text-sm uppercase">
+                        Reveal Recipe
+                    </button>
+                    <button onclick="closeCinematicModal()" class="w-full py-2.5 bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white rounded-full font-bold text-xs tracking-wider transition-all border border-white/10">
+                        Skip
+                    </button>
+                </div>
+            </div>
+
+            <div id="recipe-screen" class="hidden text-left space-y-md mt-sm max-h-[50vh] overflow-y-auto px-1">
+                <div class="border-b border-white/10 pb-2">
+                    <span class="text-xs text-amber-400 uppercase font-bold tracking-wider">Culinary Manual Blueprint</span>
+                </div>
+                <div class="space-y-xs">
+                    <h4 class="text-xs uppercase text-gray-400 font-bold tracking-wider flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm text-amber-400">shopping_basket</span>Required Ingredients
+                    </h4>
+                    <ul class="space-y-1 text-sm text-gray-200 pl-1" id="ingredients-list"></ul>
+                </div>
+                <div class="space-y-xs pt-2">
+                    <h4 class="text-xs uppercase text-gray-400 font-bold tracking-wider flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm text-amber-400">format_list_numbered</span>Instructions
+                    </h4>
+                    <ol class="space-y-2 text-sm text-gray-200" id="steps-list"></ol>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
